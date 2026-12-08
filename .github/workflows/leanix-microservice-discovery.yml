@@ -32,7 +32,7 @@ jobs:
       contents: read  # for actions/checkout
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 3
       matrix:
         service:
           - accounting
@@ -95,12 +95,23 @@ jobs:
 
       - name: Upload manifest
         run: |
-          resp=$(curl --fail-with-body -sS -X PUT \
-            "https://${LEANIX_SUBDOMAIN}.leanix.net/services/technology-discovery/v1/manifests" \
-            -H "Authorization: Bearer ${LEANIX_ACCESS_TOKEN}" \
-            -F "file=@src/${SERVICE}/leanix.yaml;type=application/yaml")
-          echo "$resp" | jq .
-          fs_id=$(echo "$resp" | jq -r '.data.factSheetId // empty')
+          # Parallel jobs link to the same team and application fact sheets, so
+          # LeanIX can reject an upload while another one updates them; retry.
+          for attempt in 1 2 3 4 5; do
+            code=$(curl -sS -o resp.json -w '%{http_code}' -X PUT \
+              "https://${LEANIX_SUBDOMAIN}.leanix.net/services/technology-discovery/v1/manifests" \
+              -H "Authorization: Bearer ${LEANIX_ACCESS_TOKEN}" \
+              -F "file=@src/${SERVICE}/leanix.yaml;type=application/yaml")
+            jq . resp.json 2>/dev/null || cat resp.json
+            case "$code" in
+              2??) break ;;
+              401|403) echo "::error::LeanIX refused the token (HTTP ${code})"; exit 1 ;;
+            esac
+            echo "::warning::Manifest upload got HTTP ${code} (attempt ${attempt}/5)"
+            sleep $(( (2 ** attempt) + RANDOM % 5 ))
+          done
+          case "$code" in 2??) ;; *) echo "::error::Manifest upload failed with HTTP ${code}"; exit 1 ;; esac
+          fs_id=$(jq -r '.data.factSheetId // empty' resp.json)
           [ -n "$fs_id" ] || { echo "::error::Service did not return a fact sheet ID"; exit 1; }
           echo "FACT_SHEET_ID=$fs_id" >> "$GITHUB_ENV"
           echo "${SERVICE}: fact sheet ${fs_id}" >> "$GITHUB_STEP_SUMMARY"
