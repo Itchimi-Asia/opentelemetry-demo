@@ -1,0 +1,23 @@
+# Copyright The OpenTelemetry Authors
+# SPDX-License-Identifier: Apache-2.0
+
+version: 1
+metadata:
+  name: astronomy-shop-frontend
+  externalId: Itchimi-Asia/opentelemetry-demo/frontend
+  description: |
+    Astronomy Shop (OpenTelemetry demo) frontend service.
+    Web storefront and API layer of the Astronomy Shop. Next.js / TypeScript.
+  type: ui
+  repository:
+    url: https://github.com/Itchimi-Asia/opentelemetry-demo/tree/main/src/frontend
+    status: active
+    visibility: public
+  applications:
+    - factSheetId: fba0eede-f30d-42a9-9978-6083cce75c92
+  teams:
+    - factSheetId: e1ab98bd-5c95-4217-a8a4-1d726e99dc4b
+  resources:
+    - name: Service README
+      type: documentation
+      url: https://github.com/Itchimi-Asia/opentelemetry-demo/blob/main/src/frontend/README.md

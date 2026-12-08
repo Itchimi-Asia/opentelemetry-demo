@@ -1,0 +1,23 @@
+# Copyright The OpenTelemetry Authors
+# SPDX-License-Identifier: Apache-2.0
+
+version: 1
+metadata:
+  name: astronomy-shop-react-native-app
+  externalId: Itchimi-Asia/opentelemetry-demo/react-native-app
+  description: |
+    Astronomy Shop (OpenTelemetry demo) react-native-app service.
+    Mobile app for the Astronomy Shop. React Native / Expo.
+  type: ui
+  repository:
+    url: https://github.com/Itchimi-Asia/opentelemetry-demo/tree/main/src/react-native-app
+    status: active
+    visibility: public
+  applications:
+    - factSheetId: fba0eede-f30d-42a9-9978-6083cce75c92
+  teams:
+    - factSheetId: e1ab98bd-5c95-4217-a8a4-1d726e99dc4b
+  resources:
+    - name: Service README
+      type: documentation
+      url: https://github.com/Itchimi-Asia/opentelemetry-demo/blob/main/src/react-native-app/README.md
