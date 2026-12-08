@@ -13,6 +13,8 @@ metadata:
     url: https://github.com/Itchimi-Asia/opentelemetry-demo/tree/main/src/chatbot
     status: active
     visibility: public
+  applications:
+    - factSheetId: fba0eede-f30d-42a9-9978-6083cce75c92
   teams:
     - factSheetId: e1ab98bd-5c95-4217-a8a4-1d726e99dc4b
   resources:
