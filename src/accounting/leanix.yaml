@@ -1,0 +1,18 @@
+version: 1
+metadata:
+  name: astronomy-shop-accounting
+  externalId: Itchimi-Asia/opentelemetry-demo/accounting
+  description: |
+    Astronomy Shop (OpenTelemetry demo) accounting service.
+    Consumes new orders from Kafka and records them in the accounting database. .NET.
+  type: backend
+  repository:
+    url: https://github.com/Itchimi-Asia/opentelemetry-demo/tree/main/src/accounting
+    status: active
+    visibility: public
+  teams:
+    - factSheetId: e1ab98bd-5c95-4217-a8a4-1d726e99dc4b
+  resources:
+    - name: Service README
+      type: documentation
+      url: https://github.com/Itchimi-Asia/opentelemetry-demo/blob/main/src/accounting/README.md

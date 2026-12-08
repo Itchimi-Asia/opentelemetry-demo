@@ -1,0 +1,18 @@
+version: 1
+metadata:
+  name: astronomy-shop-checkout
+  externalId: Itchimi-Asia/opentelemetry-demo/checkout
+  description: |
+    Astronomy Shop (OpenTelemetry demo) checkout service.
+    Orchestrates checkout: cart, payment, shipping, email and order events to Kafka. Go.
+  type: backend
+  repository:
+    url: https://github.com/Itchimi-Asia/opentelemetry-demo/tree/main/src/checkout
+    status: active
+    visibility: public
+  teams:
+    - factSheetId: e1ab98bd-5c95-4217-a8a4-1d726e99dc4b
+  resources:
+    - name: Service README
+      type: documentation
+      url: https://github.com/Itchimi-Asia/opentelemetry-demo/blob/main/src/checkout/README.md

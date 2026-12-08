@@ -1,0 +1,18 @@
+version: 1
+metadata:
+  name: astronomy-shop-mcp
+  externalId: Itchimi-Asia/opentelemetry-demo/mcp
+  description: |
+    Astronomy Shop (OpenTelemetry demo) mcp service.
+    Exposes the shop's tools over the Model Context Protocol (FastMCP). Python.
+  type: backend
+  repository:
+    url: https://github.com/Itchimi-Asia/opentelemetry-demo/tree/main/src/mcp
+    status: active
+    visibility: public
+  teams:
+    - factSheetId: e1ab98bd-5c95-4217-a8a4-1d726e99dc4b
+  resources:
+    - name: Service README
+      type: documentation
+      url: https://github.com/Itchimi-Asia/opentelemetry-demo/blob/main/src/mcp/README.md
