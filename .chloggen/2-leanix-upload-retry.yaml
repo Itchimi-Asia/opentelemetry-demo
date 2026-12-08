@@ -1,0 +1,5 @@
+change_type: bug_fix
+component: ci
+note: Retry LeanIX manifest uploads that fail while parallel jobs update the same fact sheets, and show LeanIX's error response
+issues: [2]
+subtext:
